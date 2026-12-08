@@ -1,0 +1,57 @@
+<div class="card">
+  <h2>Abrir Novo Chamado</h2>
+
+  <form [formGroup]="chamado" (ngSubmit)="cadastrarChamado()">
+    <div class="form-group">
+      <label for="titulo">Título *</label>
+      <input
+        id="titulo"
+        type="text"
+        formControlName="titulo"
+        placeholder="Ex: Erro ao acessar VPN"
+      />
+      <small class="erro" *ngIf="chamado.get('titulo')?.invalid && chamado.get('titulo')?.touched">
+        O título é obrigatório.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="descricao">Descrição *</label>
+      <textarea
+        id="descricao"
+        rows="3"
+        formControlName="descricao"
+        placeholder="Descreva o problema detalhadamente"
+      ></textarea>
+      <small class="erro" *ngIf="chamado.get('descricao')?.invalid && chamado.get('descricao')?.touched">
+        A descrição é obrigatória.
+      </small>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="prioridade">Prioridade *</label>
+        <select id="prioridade" formControlName="prioridade">
+          <option value="" disabled>Selecione...</option>
+          <option *ngFor="let p of prioridades" [value]="p">{{ p }}</option>
+        </select>
+        <small class="erro" *ngIf="chamado.get('prioridade')?.invalid && chamado.get('prioridade')?.touched">
+          Selecione uma prioridade.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status *</label>
+        <select id="status" formControlName="status">
+          <option value="" disabled>Selecione...</option>
+          <option *ngFor="let s of statusOpcoes" [value]="s">{{ s }}</option>
+        </select>
+        <small class="erro" *ngIf="chamado.get('status')?.invalid && chamado.get('status')?.touched">
+          Selecione um status.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="chamado.invalid">Cadastrar Chamado</button>
+  </form>
+</div>

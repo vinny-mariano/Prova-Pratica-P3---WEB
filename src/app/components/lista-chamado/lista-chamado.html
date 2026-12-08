@@ -1,0 +1,37 @@
+<div class ="card">
+  <h2>Lista de Chamados</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>id</th>
+        <th>Título</th>
+        <th>Descrição</th>
+        <th>Prioridade</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let chamado of chamados">
+        <td>{{ chamado.id }}</td>
+        <td>{{ chamado.titulo }}</td>
+        <td>{{ chamado.descricao }}</td>
+        <td>{{ chamado.prioridade }}</td>
+        <td>{{ chamado.status }}</td>
+        <span class="badge" [ngClass]="obterClassePrioridade(chamado.prioridade)">
+            {{ chamado.prioridade }}
+          </span>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="5" class="total">
+          Total de chamados: <strong>{{ chamados.length }}</strong>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div *ngIf="chamados.length === 0">
+    Nenhum chamado encontrado.
+  </div>
